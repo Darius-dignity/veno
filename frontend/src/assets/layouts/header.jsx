@@ -3,12 +3,12 @@ import { IconSun, IconMoon } from "@tabler/icons-react"
 
 const Header = () => {
 
-    const [isDark, setIsDark] = useState(true)
+    const [isDark, setIsDark] = useState(false)
 
     function handleToggleTheme() {
         setIsDark(prev => !prev)
         const theme = document.documentElement.getAttribute("data-theme")
-        document.documentElement.setAttribute("data-theme", theme === "light" ? "dark" : "light")
+        document.documentElement.setAttribute("data-theme", theme == "light" || theme == null ? "dark" : "light")
     }
 
     return (
@@ -24,12 +24,12 @@ const Header = () => {
             </div>
             <div className="h-full w-2/12 flex items-center justify-center">
                 <button onClick={handleToggleTheme} className="relative flex h-9 w-17 items-center rounded-full p-1 transition-colors duration-300 bg-frc">
-                    <IconMoon size={18} className="absolute left-2 text-sech" />
+                    <IconMoon size={18} className="absolute left-2 text-sec" />
                     <IconSun size={18} className="absolute right-2 text-pr" />
-                    <span className={`z-10 flex h-7 w-7 items-center  justify-center rounded-full bg-white shadow-md transition-transform duration-300 ${isDark ?  "-translate-x-8" : "translate-x-0"}`}>
+                    <span className={`z-10 flex h-7 w-7 items-center  justify-center rounded-full bg-bgc shadow-md transition-transform duration-300 ${isDark ?  "-translate-x-8" : "translate-x-0"}`}>
                         {
                             isDark ? (
-                                <IconMoon size={16} className="text-sech" />
+                                <IconMoon size={16} className="text-sec" />
                             ) : (
                                 <IconSun size={16} className="text-pr" />
                             )
