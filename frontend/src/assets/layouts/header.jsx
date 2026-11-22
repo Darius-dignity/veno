@@ -1,14 +1,18 @@
 import { useState } from "react"
 import { IconSun, IconMoon } from "@tabler/icons-react"
+import useThemeStore from "../stores/theme.js"
 
 const Header = () => {
 
-    const [isDark, setIsDark] = useState(false)
+    const { theme, toggleTheme } = useThemeStore()
+    const [isDark, setIsDark] = useState(theme == "dark" ? true : false)
+
+    document.documentElement.setAttribute("data-theme", theme)
 
     function handleToggleTheme() {
         setIsDark(prev => !prev)
-        const theme = document.documentElement.getAttribute("data-theme")
-        document.documentElement.setAttribute("data-theme", theme == "light" || theme == null ? "dark" : "light")
+        toggleTheme()
+        document.documentElement.setAttribute("data-theme", theme)
     }
 
     return (
