@@ -21,7 +21,11 @@
     --color-text-muted: #878787;
     --color-text-countrary: #000000;
 
-    --color-shadow: #808080;
+    --shadow-dark: #92a2c28c;
+    --shadow-light: #fff;
+
+    --skeleton-base: #E3E8F0;
+    --skeleton-highlight: #F5F7FB;
 
     --border-radius-sm: 4px;
     --border-radius-md: 6px;
@@ -53,7 +57,11 @@
     --color-text-muted: #656565;
     --color-text-countrary: #FFFFFF;
 
-    --color-shadow: #404040;
+    --shadow-dark: #0000008c;
+    --shadow-light: #ffffff0d;
+
+    --skeleton-base: #2A2E35;
+    --skeleton-highlight: #353A42;
 
     --border-radius-sm: 4px;
     --border-radius-md: 6px;
@@ -76,7 +84,11 @@
     --color-td: var(--color-text-detail);
     --color-tm: var(--color-text-muted);
     --color-tc: var(--color-text-countrary);
-    --color-sc: var(--color-shadow);
+    --shadow-raised: 7px 7px 16px var(--shadow-dark), -7px -7px 16px var(--shadow-light);
+    --shadow-raised-sm: 5px 5px 12px var(--shadow-dark), -5px -5px 12px var(--shadow-light);
+    --shadow-inset: inset 4px 4px 9px var(--shadow-dark), inset -4px -4px 9px var(--shadow-light);
+    --shadow-logo: 4px 4px 10px var(--shadow-dark);
+    --shadow-bar: 0 8px 24px var(--shadow-dark);
     --radius-sm: var(--border-radius-sm);
     --radius-md: var(--border-radius-md);
     --radius-lg: var(--border-radius-lg);
