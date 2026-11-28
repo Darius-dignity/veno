@@ -20,6 +20,7 @@
     --color-text-detail: #656565;
     --color-text-muted: #878787;
     --color-text-countrary: #000000;
+    --color-text-hmg: #FFFFFF;
 
     --shadow-dark: #92a2c28c;
     --shadow-light: #fff;
@@ -56,6 +57,7 @@
     --color-text-detail: #909090;
     --color-text-muted: #656565;
     --color-text-countrary: #FFFFFF;
+    --color-text-hmg: #000000;
 
     --shadow-dark: #0000008c;
     --shadow-light: #ffffff0d;
@@ -84,6 +86,7 @@
     --color-td: var(--color-text-detail);
     --color-tm: var(--color-text-muted);
     --color-tc: var(--color-text-countrary);
+    --color-thmg: var(--color-text-hmg);
     --shadow-raised: 7px 7px 16px var(--shadow-dark), -7px -7px 16px var(--shadow-light);
     --shadow-raised-sm: 5px 5px 12px var(--shadow-dark), -5px -5px 12px var(--shadow-light);
     --shadow-inset: inset 4px 4px 9px var(--shadow-dark), inset -4px -4px 9px var(--shadow-light);
