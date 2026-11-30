@@ -1,4 +1,4 @@
-import { BrowserRouter ,Routes, Route } from "react-router-dom"
+import { BrowserRouter ,Routes, Route, Navigate } from "react-router-dom"
 import { SWRConfig } from "swr"
 import fetcher from "./utils/fetcher.js"
 import { SkeletonTheme } from "react-loading-skeleton"
@@ -14,13 +14,18 @@ const App = () => {
     <SWRConfig value={{ fetcher, suspense: true, revalidateOnFocus: false }}>
       <SkeletonTheme baseColor="var(--skeleton-base)" highlightColor="var(--skeleton-highlight)">
         <BrowserRouter>
-        <Toaster position="top-center" richColors="true" closeButton duration={3000} dir="rtl" visibleToasts={1} />
+          <Toaster position="top-center" richColors="true" closeButton duration={3000} dir="rtl" visibleToasts={1} />
           <Header />
           <main className="mt-14 p-2 bg-frc">
             <Routes>
+              <Route path="/" element={<h1>Menu</h1>} />
               <Route path="/dashboard" element={<Dashboard />} />
               <Route path="/dashboard/categories" element={<Categories />} />
               <Route path="/dashboard/categories/:categoryId" element={<Category />} />
+              <Route path="/dashboard/items" element={<h1>New Item Page</h1>} />
+              <Route path="/dashboard/items/:itemId" element={<h1>Item Page</h1>} />
+              <Route path="/notFound" element={<h1>404 | Not Found</h1>} />
+              <Route path="/*" element={<Navigate to="/notFound" />} />
             </Routes>
           </main>
         </BrowserRouter>

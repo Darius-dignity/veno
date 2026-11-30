@@ -144,7 +144,7 @@ const DashboardPage = () => {
             <div className="w-full h-52 flex flex-col p-2 shadow-raised mt-3 bg-bgc rounded-2xl">
                 <div className="h-12 flex flex-row justify-between items-center px-3">
                     <h4 className="text-th font-semibold text">دسته بندی های اخیر</h4>
-                    <Link className="flex flex-row p-1 text-amber-400 justify-center items-center hover:underline hover:opacity-80">
+                    <Link to={"categories"} className="flex flex-row p-1 text-amber-400 justify-center items-center hover:underline hover:opacity-80">
                         <p className="text-sm">همه</p>
                         <IconChevronLeft size={18} />
                     </Link>
