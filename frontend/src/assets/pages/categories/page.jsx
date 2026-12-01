@@ -42,8 +42,8 @@ const CategoriesPage = () => {
     }
 
     function handleChangeUploadIcon(e) {
-        setIcon(e.target.files[0])
-        var file = e.target.files[0]
+        let file = e.target.files[0]
+        setIcon(file)
         if(file) {
             setImage(URL.createObjectURL(file))
         }
