@@ -89,7 +89,7 @@ const CategoriesPage = () => {
 
     if(filter == "inactive") {
         return (
-            <section className="w-full h-full flex flex-col p-1">
+            <section className="w-full h-full flex flex-col p-1 min-h-screen">
 
                 <Dialog open={open} onClose={handleClickToggleModal} className={"border"}>
 
@@ -172,7 +172,7 @@ const CategoriesPage = () => {
                             <h5 className="text-td text-sm">توضیحات</h5>
                         </div>
                         <div className="w-1/5 h-full flex items-center justify-center">
-                            <h5 className="text-td text-sm">تعداد</h5>
+                            <h5 className="text-td text-sm">آیتم ها</h5>
                         </div>
                         <div className="w-1/5 h-full flex items-center justify-center">
                             <h5 className="text-td text-sm">وضعیت</h5>
@@ -196,12 +196,14 @@ const CategoriesPage = () => {
                                     <Link to={category.id} className="w-1/3 h-full flex items-center justify-center">
                                         <p className="text-xs text-td">{category.description}</p>
                                     </Link>
-                                    <Link to={category.id} className="w-1/6 h-full flex items-center justify-center">
-
-                                    </Link>
+                                    <div to={category.id} className="w-1/6 h-full flex items-center justify-center p-3">
+                                        <Link to={`/dashboard/items/${category.id}`} className="w-full h-full shadow-raised text-xs flex items-center justify-center bg-sec text-thmg rounded-lg transition duration-300 hover:opacity-80">
+                                            آیتم ها
+                                        </Link>
+                                    </div>
                                     <div className="w-1/5 h-full flex items-center justify-center">
-                                        <button type="button" className="w-1/2 h-1/2 rounded-full bg-frc p-1 shadow-inset" onClick={() => handleClickEnableDisableCategory(category.id, category.isActive)}>
-                                            <div className={`h-full aspect-square rounded-full shadow-raised-sm transition duration-300 ${category.isActive ? "bg-pr" : "-translate-x-5 bg-sec"}`}></div>
+                                        <button type="button" className="w-1/2 h-6 rounded-full bg-frc p-0.5 shadow-inset flex items-center justify-end" onClick={() => handleClickEnableDisableCategory(category.id, category.isActive)}>
+                                            <div className={`h-full aspect-square rounded-full shadow-raised-sm transition duration-300 ${category.isActive ? "bg-pr" : "translate-x-6 bg-sec"}`}></div>
                                         </button>
                                     </div>
                                 </div>
@@ -300,7 +302,7 @@ const CategoriesPage = () => {
                             <h5 className="text-td text-sm">توضیحات</h5>
                         </div>
                         <div className="w-1/5 h-full flex items-center justify-center">
-                            <h5 className="text-td text-sm">تعداد</h5>
+                            <h5 className="text-td text-sm">آیتم ها</h5>
                         </div>
                         <div className="w-1/5 h-full flex items-center justify-center">
                             <h5 className="text-td text-sm">وضعیت</h5>
@@ -324,12 +326,14 @@ const CategoriesPage = () => {
                                     <Link to={category.id} className="w-1/3 h-full flex items-center justify-center">
                                         <p className="text-xs text-td">{category.description}</p>
                                     </Link>
-                                    <Link to={category.id} className="w-1/6 h-full flex items-center justify-center">
-
-                                    </Link>
+                                    <div to={category.id} className="w-1/6 h-full flex items-center justify-center p-3">
+                                        <Link to={`/dashboard/items/${category.id}`} className="w-full h-full shadow-raised text-xs flex items-center justify-center bg-sec text-thmg rounded-lg transition duration-300 hover:opacity-80">
+                                            آیتم ها
+                                        </Link>
+                                    </div>
                                     <div className="w-1/5 h-full flex items-center justify-center">
-                                        <button type="button" className="w-1/2 h-1/2 rounded-full bg-frc p-1 shadow-inset" onClick={() => handleClickEnableDisableCategory(category.id, category.isActive)}>
-                                            <div className={`h-full aspect-square rounded-full shadow-raised-sm transition duration-300 ${category.isActive ? "bg-pr" : "-translate-x-5 bg-sec"}`}></div>
+                                        <button type="button" className="w-1/2 h-6 rounded-full bg-frc p-0.5 shadow-inset flex items-center justify-end" onClick={() => handleClickEnableDisableCategory(category.id, category.isActive)}>
+                                            <div className={`h-full aspect-square rounded-full shadow-raised-sm transition duration-300 ${category.isActive ? "bg-pr" : "translate-x-6 bg-sec"}`}></div>
                                         </button>
                                     </div>
                                 </div>
@@ -428,7 +432,7 @@ const CategoriesPage = () => {
                             <h5 className="text-td text-sm">توضیحات</h5>
                         </div>
                         <div className="w-1/5 h-full flex items-center justify-center">
-                            <h5 className="text-td text-sm">تعداد</h5>
+                            <h5 className="text-td text-sm">آیتم ها</h5>
                         </div>
                         <div className="w-1/5 h-full flex items-center justify-center">
                             <h5 className="text-td text-sm">وضعیت</h5>
@@ -451,12 +455,14 @@ const CategoriesPage = () => {
                                     <Link to={category.id} className="w-1/3 h-full flex items-center justify-center">
                                         <p className="text-xs text-td">{category.description}</p>
                                     </Link>
-                                    <Link to={category.id} className="w-1/6 h-full flex items-center justify-center">
-
-                                    </Link>
+                                    <div to={category.id} className="w-1/6 h-full flex items-center justify-center p-3">
+                                        <Link to={`/dashboard/items/${category.id}`} className="w-full h-full shadow-raised text-xs flex items-center justify-center bg-sec text-thmg rounded-lg transition duration-300 hover:opacity-80">
+                                            آیتم ها
+                                        </Link>
+                                    </div>
                                     <div className="w-1/5 h-full flex items-center justify-center">
-                                        <button type="button" className="w-1/2 h-1/2 rounded-full bg-frc p-1 shadow-inset" onClick={() => handleClickEnableDisableCategory(category.id, category.isActive)}>
-                                            <div className={`h-full aspect-square rounded-full shadow-raised-sm transition duration-300 ${category.isActive ? "bg-pr" : "-translate-x-5 bg-sec"}`}></div>
+                                        <button type="button" className="w-1/2 h-6 rounded-full bg-frc p-0.5 shadow-inset flex items-center justify-end" onClick={() => handleClickEnableDisableCategory(category.id, category.isActive)}>
+                                            <div className={`h-full aspect-square rounded-full shadow-raised-sm transition duration-300 ${category.isActive ? "bg-pr" : "translate-x-6 bg-sec"}`}></div>
                                         </button>
                                     </div>
                                 </div>
