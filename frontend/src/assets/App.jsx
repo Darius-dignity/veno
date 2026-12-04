@@ -8,6 +8,7 @@ import Header from "./layouts/header/wrapper.jsx"
 import Dashboard from "./pages/dashboard/wrapper.jsx"
 import Categories from "./pages/categories/wrapper.jsx"
 import Category from "./pages/category/wrapper.jsx"
+import Items from "./pages/items/wrapper.jsx"
 
 const App = () => {
   return (
@@ -22,8 +23,8 @@ const App = () => {
               <Route path="/dashboard" element={<Dashboard />} />
               <Route path="/dashboard/categories" element={<Categories />} />
               <Route path="/dashboard/categories/:categoryId" element={<Category />} />
-              <Route path="/dashboard/items/:categoryId" element={<h1>New Item Page</h1>} />
-              <Route path="/dashboard/items/:itemId" element={<h1>Item Page</h1>} />
+              <Route path="/dashboard/items/edit/:itemId" element={<h1>Item Page</h1>} />
+              <Route path="/dashboard/items/:categoryId" element={<Items />} />
               <Route path="/notFound" element={<h1>404 | Not Found</h1>} />
               <Route path="/*" element={<Navigate to="/notFound" />} />
             </Routes>
