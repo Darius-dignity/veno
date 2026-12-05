@@ -10,6 +10,7 @@ import Categories from "./pages/categories/wrapper.jsx"
 import Category from "./pages/category/wrapper.jsx"
 import Items from "./pages/items/wrapper.jsx"
 import Item from "./pages/item/wrapper.jsx"
+import NotFound from "./pages/notFound/page.jsx"
 
 const App = () => {
   return (
@@ -26,7 +27,7 @@ const App = () => {
               <Route path="/dashboard/categories/:categoryId" element={<Category />} />
               <Route path="/dashboard/items/edit/:itemId" element={<Item />} />
               <Route path="/dashboard/items/:categoryId" element={<Items />} />
-              <Route path="/notFound" element={<h1>404 | Not Found</h1>} />
+              <Route path="/notFound" element={<NotFound />} />
               <Route path="/*" element={<Navigate to="/notFound" />} />
             </Routes>
           </main>
