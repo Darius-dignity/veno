@@ -2,7 +2,6 @@ import { BrowserRouter ,Routes, Route, Navigate } from "react-router-dom"
 import { SWRConfig } from "swr"
 import fetcher from "./utils/fetcher.js"
 import { SkeletonTheme } from "react-loading-skeleton"
-
 import { Toaster } from "sonner"
 import Header from "./layouts/header/wrapper.jsx"
 import Dashboard from "./pages/dashboard/wrapper.jsx"
