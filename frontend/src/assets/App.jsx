@@ -11,6 +11,7 @@ import Category from "./pages/category/wrapper.jsx"
 import Items from "./pages/items/wrapper.jsx"
 import Item from "./pages/item/wrapper.jsx"
 import NotFound from "./pages/notFound/page.jsx"
+import Menu from "./pages/menu/wrapper.jsx"
 
 const App = () => {
   return (
@@ -21,7 +22,7 @@ const App = () => {
           <Header />
           <main className="mt-14 p-2 bg-frc">
             <Routes>
-              <Route path="/" index element={<h1>Menu</h1>} />
+              <Route path="/" index element={<Menu />} />
               <Route path="/dashboard" element={<Dashboard />} />
               <Route path="/dashboard/categories" element={<Categories />} />
               <Route path="/dashboard/categories/:categoryId" element={<Category />} />
