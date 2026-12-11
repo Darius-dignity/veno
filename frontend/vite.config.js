@@ -13,6 +13,11 @@ export default defineConfig({
       "/api" : {
         target: "http://localhost:3000",
         changeOrigin: true
+      },
+      // uploaded pictures are served by Express (Veno/uploads), not by Vite
+      "/uploads" : {
+        target: "http://localhost:3000",
+        changeOrigin: true
       }
     }
   }

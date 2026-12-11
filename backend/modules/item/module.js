@@ -10,7 +10,7 @@ import rateLimiter from "../../middlewares/ratelimit.js"
 import multerConfig from "../../config/multer.js"
 import FileStorage from "../../utils/file-storage.js"
 
-// Must match IMAGE_PUBLIC_PATH ("/images/item") in dto.js
+// Must match IMAGE_PUBLIC_PATH ("/uploads/item") in dto.js
 const IMAGE_FOLDER = "item"
 
 // categoryService comes from the category module.

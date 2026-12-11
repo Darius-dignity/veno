@@ -1,4 +1,6 @@
-const IMAGE_PUBLIC_PATH = "/images/item"
+import paths from "../../config/paths.js"
+
+const IMAGE_PUBLIC_PATH = `${paths.UPLOADS_URL}/item`
 
 const toImageUrl = (image) => (image ? `${IMAGE_PUBLIC_PATH}/${image}` : null)
 

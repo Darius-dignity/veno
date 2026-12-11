@@ -38,7 +38,7 @@ const MenuPage = () => {
                         categories.map(category => (
                             <button key={category.id} type="button" onClick={() => handleClickSeeItems(category)} className={`h-full w-18 shrink-0 shadow-raised rounded-3xl transition duration-300 flex flex-col justify-center items-center p-2 gap-y-1 hover:opacity-80 ${active === category.id ? "bg-sec" : "bg-bgc"}`}>
                                 <div className="w-full h-1/2 flex items-center justify-center p-2">
-                                    <img src={category.icon || "/public/images/category/category.svg"} alt="category icon" className="object-contain" />
+                                    <img src={category.icon || "/images/statics/category.svg"} alt="category icon" className="object-contain" />
                                 </div>
                                 <div className="w-full h-1/2 justify-center items-center p-2">
                                     <h4 className={`text-xs font-semibold ${active === category.id ? "text-thmg" : "text-t"}`}>
@@ -67,7 +67,7 @@ const MenuPage = () => {
                         items.map(item => (
                             <div key={item.id} className="w-full h-78 px-6 flex flex-col items-center justify-start py-2 rounded-xl shadow-raised-sm bg-bgc">
                                 <div className="w-full h-3/5 flex items-center justify-center rounded-lg">
-                                    <img src={item.image || "/public/images/category/category.svg"} alt="item's image" className=" w-full h-full object-contain" />
+                                    <img src={item.image || "/images/statics/category.svg"} alt="item's image" className=" w-full h-full object-contain" />
                                 </div>
                                 <div className="w-full h-1/5 flex flex-col items-start justify-start">
                                     <h4 className="text-th font-semibold text-xl">{item.name}</h4>

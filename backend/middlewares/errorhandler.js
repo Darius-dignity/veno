@@ -1,5 +1,4 @@
 import { STATUS_CODES } from "node:http"
-import env from "../config/env.js"
 
 // What happened and what the client can do about it, per error code
 const EXPLANATIONS = {
@@ -13,6 +12,8 @@ const EXPLANATIONS = {
     "No API exists for this HTTP method and path. Check the URL and the method (GET, POST, PATCH, DELETE).",
   RATE_LIMIT_EXCEEDED:
     "You sent too many requests from your IP address in a short time. Wait for 'retryAfterSeconds' (also in the Retry-After header) and try again.",
+  API_ACCESS_DENIED:
+    "The API can only be used by the Veno web app itself, not opened directly in the browser.",
   CORS_ORIGIN_NOT_ALLOWED:
     "This website is not allowed to call the API from a browser. Add its address to CORS_ORIGINS in the server's .env file.",
 
@@ -63,7 +64,8 @@ const EXPLANATIONS_BY_STATUS = {
   500: "Something went wrong on the server. This is not a problem with your request. Try again later.",
 }
 
-const isProduction = () => env.node_env === "production"
+// Read on every call (not once at import), so it always matches the real environment
+const isProduction = () => process.env.NODE_ENV === "production"
 
 const toCode = (status) =>
   (STATUS_CODES[status] ?? "Error").toUpperCase().replace(/[^A-Z0-9]+/g, "_")

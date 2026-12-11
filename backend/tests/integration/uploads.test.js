@@ -23,8 +23,8 @@ describe("category icon", () => {
     const second = await postCategory({ name: "B" }, icon(svg(), "x.svg", "image/svg+xml"))
 
     expect(first.status).toBe(201)
-    expect(first.body.icon).toMatch(/^\/images\/category\/[0-9a-f-]{36}\.webp$/)
-    expect(second.body.icon).toMatch(/^\/images\/category\/[0-9a-f-]{36}\.svg$/)
+    expect(first.body.icon).toMatch(/^\/uploads\/category\/[0-9a-f-]{36}\.webp$/)
+    expect(second.body.icon).toMatch(/^\/uploads\/category\/[0-9a-f-]{36}\.svg$/)
     expect(first.body.icon).not.toBe(second.body.icon)
     expect(onDisk(first.body.icon) && onDisk(second.body.icon)).toBeTruthy()
   })
@@ -120,7 +120,7 @@ describe("item image", () => {
     const withImage = await postItem({ name: "Latte" }, image())
     const without = await postItem({ name: "Mocha" })
 
-    expect(withImage.body.image).toMatch(/^\/images\/item\/[0-9a-f-]{36}\.webp$/)
+    expect(withImage.body.image).toMatch(/^\/uploads\/item\/[0-9a-f-]{36}\.webp$/)
     expect(onDisk(withImage.body.image)).toBeTruthy()
     expect(without.body.image).toBe(null)
   })

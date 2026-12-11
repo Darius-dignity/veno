@@ -210,7 +210,7 @@ const ItemsPage = () => {
               categoryItems.map(categoryItem => (
                 <Link to={`/dashboard/items/edit/${categoryItem.id}`} key={categoryItem.id} className="bg-bgc h-56 shadow-raised rounded-xl flex flex-col items-center justify-start transition duration-300 hover:opacity-80">
                     <div className="w-full aspect-square flex items-center justify-center">
-                        <img src={categoryItem.image || "/public/images/category/category.svg"} alt="item image" className="object-contain rounded-t-xl" />
+                        <img src={categoryItem.image || "/images/statics/category.svg"} alt="item image" className="object-contain rounded-t-xl" />
                     </div>
                     <div className="w-full h-full flex flex-col items-center justify-center">
                         <p className="text text-t font-semibold">{categoryItem.name}</p>

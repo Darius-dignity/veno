@@ -1,18 +1,17 @@
 import fs from "node:fs"
 import path from "node:path"
 import crypto from "node:crypto"
-import { fileURLToPath } from "node:url"
 import multer from "multer"
 import UploadError from "../utils/upload-error.js"
+import paths from "./paths.js"
 
-const currentDir = path.dirname(fileURLToPath(import.meta.url))
-
-// backend/config -> frontend/public/images (independent of process.cwd())
-const IMAGES_ROOT = path.resolve(currentDir, "../../frontend/public/images")
+// <project>/uploads/<folder> (see config/paths.js). Not inside frontend/public:
+// files uploaded after the build would never be served in production.
+const UPLOADS_ROOT = paths.UPLOADS_DIR
 
 const DEFAULT_MAX_FILE_SIZE = 500 * 1024 // 500 KB
 
-const getUploadDir = (folder) => path.join(IMAGES_ROOT, folder)
+const getUploadDir = (folder) => path.join(UPLOADS_ROOT, folder)
 
 // allowedTypes: { "<mimetype>": "<extension>" }, e.g. { "image/webp": ".webp" }
 const createUploader = ({

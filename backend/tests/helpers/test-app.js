@@ -22,6 +22,7 @@ export async function startApp(env = {}) {
   const server = app.listen(0)
   await once(server, "listening")
   const base = `http://127.0.0.1:${server.address().port}`
+  const origin = base
 
   // request("POST", "/api/categories", { json: {...} })  or  { form: FormData }
   const request = async (method, path, { json, form, headers = {} } = {}) => {
@@ -49,6 +50,7 @@ export async function startApp(env = {}) {
 
   return {
     request,
+    origin,
     fakeDb,
     close: () => new Promise((resolve) => server.close(resolve)),
   }

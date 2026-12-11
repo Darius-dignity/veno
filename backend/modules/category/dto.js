@@ -1,4 +1,6 @@
-const ICON_PUBLIC_PATH = "/images/category"
+import paths from "../../config/paths.js"
+
+const ICON_PUBLIC_PATH = `${paths.UPLOADS_URL}/category`
 
 const toIconUrl = (icon) => (icon ? `${ICON_PUBLIC_PATH}/${icon}` : null)
 

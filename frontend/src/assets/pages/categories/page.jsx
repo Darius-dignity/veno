@@ -187,7 +187,7 @@ const CategoriesPage = () => {
                                 <div className="h-full w-full flex flex-row gap-x-1 items-center justify-center">
                                     <Link to={category.id} className="w-1/4 h-full flex flex-row justify-center items-center p-1 gap-x-1">
                                         <div className="w-1/3 aspect-square shadow-inset flex items-center justify-center rounded-xl p-1">
-                                            <img src={category.icon || "/public/images/category/category.svg"} alt="category icon" className="object-contain" />
+                                            <img src={category.icon || "/images/statics/category.svg"} alt="category icon" className="object-contain" />
                                         </div>
                                         <div className="w-2/3 h-full flex items-center justify-center">
                                             <p className="text-t text-sm font-semibold">{category.name}</p>
@@ -317,7 +317,7 @@ const CategoriesPage = () => {
                                 <div className="h-full w-full flex flex-row gap-x-1 items-center justify-center">
                                     <Link to={category.id} className="w-1/4 h-full flex flex-row justify-center items-center p-1 gap-x-1">
                                         <div className="w-1/3 aspect-square shadow-inset flex items-center justify-center rounded-xl p-1">
-                                            <img src={category.icon || "/public/images/category/category.svg"} alt="category icon" className="object-contain" />
+                                            <img src={category.icon || "/images/statics/category.svg"} alt="category icon" className="object-contain" />
                                         </div>
                                         <div className="w-2/3 h-full flex items-center justify-center">
                                             <p className="text-t text-sm font-semibold">{category.name}</p>
@@ -446,7 +446,7 @@ const CategoriesPage = () => {
                                 <div className="h-full w-full flex flex-row gap-x-1 items-center justify-center">
                                     <Link to={category.id} className="w-1/4 h-full flex flex-row justify-center items-center p-1 gap-x-1">
                                         <div className="w-1/3 aspect-square shadow-inset flex items-center justify-center rounded-xl p-1">
-                                            <img src={category.icon || "/public/images/category/category.svg"} alt="category icon" className="object-contain" />
+                                            <img src={category.icon || "/images/statics/category.svg"} alt="category icon" className="object-contain" />
                                         </div>
                                         <div className="w-2/3 h-full flex items-center justify-center">
                                             <p className="text-t text-sm font-semibold">{category.name}</p>

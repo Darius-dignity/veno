@@ -41,10 +41,14 @@ export const buildForm = (fields = {}, files = {}) => {
 }
 
 // ---- the folders where uploaded pictures are saved ----
+// Same rule as backend/config/paths.js: <project>/uploads (or UPLOADS_DIR)
 const here = path.dirname(fileURLToPath(import.meta.url))
-const imagesRoot = path.resolve(here, "../../../frontend/public/images")
+const projectRoot = path.resolve(here, "../../..")
+const uploadsRoot = process.env.UPLOADS_DIR
+  ? path.resolve(projectRoot, process.env.UPLOADS_DIR)
+  : path.join(projectRoot, "uploads")
 
-export const uploadDir = (folder) => path.join(imagesRoot, folder)
+export const uploadDir = (folder) => path.join(uploadsRoot, folder)
 
 export const listUploads = (folder) => {
   const dir = uploadDir(folder)
@@ -70,5 +74,5 @@ export const trackUploads = () => {
   }
 }
 
-// "/images/category/abc.webp" -> the real file path on disk
-export const pathOfUrl = (url) => path.join(imagesRoot, ...url.replace("/images/", "").split("/"))
+// "/uploads/category/abc.webp" -> the real file path on disk
+export const pathOfUrl = (url) => path.join(uploadsRoot, ...url.replace("/uploads/", "").split("/"))

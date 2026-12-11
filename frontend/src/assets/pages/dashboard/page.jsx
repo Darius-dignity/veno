@@ -153,7 +153,7 @@ const DashboardPage = () => {
                 <div className="h-12 w-full flex flex-row justify-center items-center p-2">
                     <div className="h-full w-1/3 flex flex-row gap-x-1">
                         <div className="h-full w-4/12 flex items-center justify-center">
-                            <img src={categories[categories.length - 1].icon || "/public/images/category/category.svg"} className="h-full aspect-square rounded-lg" alt="category-image" />
+                            <img src={categories[categories.length - 1].icon || "/images/statics/category.svg"} className="h-full aspect-square rounded-lg" alt="category-image" />
                         </div>
                         <div className="h-full w-8/12 flex items-center justify-start">
                             <h5 className="text-sm font-semibold text-t">{categories[categories.length - 1].name}</h5>
@@ -182,7 +182,7 @@ const DashboardPage = () => {
                 <div className="h-12 w-full flex flex-row justify-center items-center p-2">
                     <div className="h-full w-1/3 flex flex-row gap-x-1">
                         <div className="h-full w-4/12 flex items-center justify-center">
-                            <img src={categories[categories.length - 2].icon || "/public/images/category/category.svg"} className="h-full aspect-square rounded-lg" alt="category-image" />
+                            <img src={categories[categories.length - 2].icon || "/images/statics/category.svg"} className="h-full aspect-square rounded-lg" alt="category-image" />
                         </div>
                         <div className="h-full w-8/12 flex items-center justify-start">
                             <h5 className="text-sm font-semibold text-t">{categories[categories.length - 2].name}</h5>
@@ -211,7 +211,7 @@ const DashboardPage = () => {
                 <div className="h-12 w-full flex flex-row justify-center items-center p-2">
                     <div className="h-full w-1/3 flex flex-row gap-x-1">
                         <div className="h-full w-4/12 flex items-center justify-center">
-                            <img src={categories[categories.length - 3].icon || "/public/images/category/category.svg"} className="h-full aspect-square rounded-lg" alt="category-image" />
+                            <img src={categories[categories.length - 3].icon || "/images/statics/category.svg"} className="h-full aspect-square rounded-lg" alt="category-image" />
                         </div>
                         <div className="h-full w-8/12 flex items-center justify-start">
                             <h5 className="text-sm font-semibold text-t">{categories[categories.length - 3].name}</h5>

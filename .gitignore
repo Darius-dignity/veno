@@ -27,9 +27,8 @@ dist-ssr
 *.sln
 *.sw?
 
-# Uploaded images (the folders themselves stay in git via .gitkeep)
-frontend/public/images/category/*
-!frontend/public/images/category/.gitkeep
-frontend/public/images/item/*
-!frontend/public/images/item/.gitkeep
->>>>>>> frontend
+# Uploaded pictures (the folders themselves stay in git via .gitkeep)
+uploads/category/*
+!uploads/category/.gitkeep
+uploads/item/*
+!uploads/item/.gitkeep

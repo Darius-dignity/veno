@@ -26,7 +26,7 @@ const HeaderComponent = () => {
 
             <div className="w-3/12 h-full flex flex-row-reverse items-center justify-center gap-1">
                 <h1 className="text-2xl text-pr cursor-default">ونو</h1>
-                <img src="/public/images/statics/logo.webp" alt="logo" className="h-full" />
+                <img src="/images/statics/logo.webp" alt="logo" className="h-full" />
             </div>
 
             <div className="w-4/12 h-full flex items-center justify-center p-2" />
