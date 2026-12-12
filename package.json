@@ -1,6 +1,6 @@
 {
   "name": "veno",
-  "version": "1.0.1",
+  "version": "1.0.2",
   "description": "Veno is a cafe menu app.",
   "main": "backend/server.js",
   "type": "module",
