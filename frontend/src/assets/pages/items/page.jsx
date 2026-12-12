@@ -73,10 +73,11 @@ const ItemsPage = () => {
       formData.append("name", name)
       formData.append("description", description)
       formData.append("price", price)
-      formData.append("image", image)
+      // Only send an image when a file was really chosen (null would be sent as the text "null")
+      if (image) formData.append("image", image)
       formData.append("isAvailable", isAvailable)
-      formData.append("category", category)
-      formData.forEach(each => console.log(each))
+      // The select shows categoryId when `category` is still "", so send the same value it shows
+      formData.append("category", category || categoryId)
 
       await axios.post("/api/items", formData)
 

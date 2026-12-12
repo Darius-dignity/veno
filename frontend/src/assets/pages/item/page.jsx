@@ -73,7 +73,16 @@ const ItemPage = () => {
         formData.append("description", description)
         formData.append("category", category)
         formData.append("isAvailable", isAvailable)
-        formData.append("image", image)
+
+        // image is a File only when a new picture was chosen. Otherwise it is the
+        // old picture's URL (a string) or null, and the server takes the picture
+        // only from a real file, so never send those.
+        if (image instanceof File) {
+          formData.append("image", image)
+        } else if (!image && item.image) {
+          // The picture was cleared (and no new one chosen): tell the server to delete it
+          formData.append("removeImage", true)
+        }
 
         await axios.patch(`/api/items/${itemId}`, formData)
         toast.success("با موفقیت ذخیره شد")
