@@ -2,12 +2,15 @@
   "name": "veno",
   "version": "1.0.2",
   "description": "Veno is a cafe menu app.",
-  "main": "backend/server.js",
+  "main": "loader.cjs",
   "type": "module",
   "scripts": {
-    "start": "cross-env NODE_ENV=production node backend/server.js",
+    "start": "node loader.cjs",
     "dev": "cross-env NODE_ENV=development nodemon backend/server.js",
-    "build": "npm install && npm install --prefix frontend && npm run build --prefix frontend",
+    "build": "npm run build:frontend",
+    "build:frontend": "npm install --prefix frontend --include=dev && npm run build --prefix frontend",
+    "setup:frontend": "npm run build:frontend",
+    "postinstall": "npm run setup:frontend",
     "test": "node --experimental-vm-modules node_modules/jest/bin/jest.js",
     "test:unit": "node --experimental-vm-modules node_modules/jest/bin/jest.js backend/tests/unit",
     "test:integration": "node --experimental-vm-modules node_modules/jest/bin/jest.js backend/tests/integration"
@@ -22,6 +25,9 @@
   ],
   "author": "Darius Dignity",
   "license": "MIT",
+  "engines": {
+    "node": ">=20"
+  },
   "bugs": {
     "url": "https://github.com/Darius-dignity/veno/issues"
   },
