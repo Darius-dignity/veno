@@ -93,6 +93,7 @@ describe("item validation", () => {
   it("params and list filters", () => {
     expect(itemIdParams.safeParse({ id: "abc" }).success).toBe(false)
     expect(menuCategoryParams.safeParse({ categoryId: ID }).success).toBe(true)
+    expect(menuCategoryParams.safeParse({ categoryId: "91" }).success).toBe(true)
     expect(listItemsQuery.parse({ category: ID, isAvailable: "false" }).isAvailable).toBe(false)
     expect(listItemsQuery.safeParse({ category: "abc" }).success).toBe(false)
   })
