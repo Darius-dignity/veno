@@ -26,6 +26,7 @@ const DashboardPage = () => {
 
     const availables = items.filter(item => item.isAvailable)
     const unavailables = items.filter(item => !item.isAvailable)
+    const recentCategories = categories.slice(-3).reverse()
 
     function handleClickToggleModal() {
         setOpen(prev => !prev)
@@ -150,92 +151,34 @@ const DashboardPage = () => {
                     </Link>
                 </div>
                 <hr className="text-tm opacity-50" />
-                <div className="h-12 w-full flex flex-row justify-center items-center p-2">
-                    <div className="h-full w-1/3 flex flex-row gap-x-1">
-                        <div className="h-full w-4/12 flex items-center justify-center">
-                            <img src={categories[categories.length - 1].icon || "/images/statics/category.svg"} className="h-full aspect-square rounded-lg" alt="category-image" />
+                {recentCategories.length === 0 ? (
+                    <div className="h-full flex items-center justify-center text-td text-sm">
+                        هنوز دسته‌بندی‌ای ساخته نشده است
+                    </div>
+                ) : recentCategories.map((category) => (
+                    <div key={category.id ?? category._id}>
+                        <div className="h-12 w-full flex flex-row justify-center items-center p-2">
+                            <div className="h-full w-1/3 flex flex-row gap-x-1">
+                                <div className="h-full w-4/12 flex items-center justify-center">
+                                    <img src={category.icon || "/images/statics/category.svg"} className="h-full aspect-square rounded-lg" alt="category-image" />
+                                </div>
+                                <div className="h-full w-8/12 flex items-center justify-start">
+                                    <h5 className="text-sm font-semibold text-t">{category.name}</h5>
+                                </div>
+                            </div>
+                            <div className="h-full w-1/3 flex items-center justify-center">
+                                <p className="text-td text-xs">{category.description}</p>
+                            </div>
+                            <div className="h-full w-1/3 flex items-center justify-center">
+                                <button type="button" className={category.isActive ? "bg-green-200 flex flex-row items-center justify-center h-2/3 w-1/2 rounded-4xl gap-x-1" : "bg-red-200 flex flex-row items-center justify-center h-2/3 w-1/2 rounded-4xl gap-x-1"}>
+                                    <IconCheck className={category.isActive ? "text-green-600" : "text-red-600"} size={16} />
+                                    <p className={category.isActive ? "text-xs text-green-600" : "text-xs text-red-600"}>{category.isActive ? "فعال" : "غیر فعال"}</p>
+                                </button>
+                            </div>
                         </div>
-                        <div className="h-full w-8/12 flex items-center justify-start">
-                            <h5 className="text-sm font-semibold text-t">{categories[categories.length - 1].name}</h5>
-                        </div>
+                        <hr className="text-tm opacity-20" />
                     </div>
-                    <div className="h-full w-1/3 flex items-center justify-center">
-                        <p className="text-td text-xs">{categories[categories.length - 1].description}</p>
-                    </div>
-                    <div className="h-full w-1/3 flex items-center justify-center">
-                        {
-                            categories[categories.length - 1].isActive
-                            ?
-                            <button type="button" className="bg-green-200 flex flex-row items-center justify-center h-2/3 w-1/2 rounded-4xl gap-x-1">
-                                <IconCheck className="text-green-600" size={16} />
-                                <p className="text-xs text-green-600">فعال</p>
-                            </button>
-                            :
-                            <button type="button" className="bg-red-200 flex flex-row items-center justify-center h-2/3 w-1/2 rounded-4xl gap-x-1">
-                                <IconCheck className="text-red-600" size={16} />
-                                <p className="text-xs text-red-600">غیر فعال</p>
-                            </button>
-                        }
-                    </div>
-                </div>
-                <hr className="text-tm opacity-20" />
-                <div className="h-12 w-full flex flex-row justify-center items-center p-2">
-                    <div className="h-full w-1/3 flex flex-row gap-x-1">
-                        <div className="h-full w-4/12 flex items-center justify-center">
-                            <img src={categories[categories.length - 2].icon || "/images/statics/category.svg"} className="h-full aspect-square rounded-lg" alt="category-image" />
-                        </div>
-                        <div className="h-full w-8/12 flex items-center justify-start">
-                            <h5 className="text-sm font-semibold text-t">{categories[categories.length - 2].name}</h5>
-                        </div>
-                    </div>
-                    <div className="h-full w-1/3 flex items-center justify-center">
-                        <p className="text-td text-xs">{categories[categories.length - 2].description}</p>
-                    </div>
-                    <div className="h-full w-1/3 flex items-center justify-center">
-                        {
-                            categories[categories.length - 2].isActive
-                            ?
-                            <button type="button" className="bg-green-200 flex flex-row items-center justify-center h-2/3 w-1/2 rounded-4xl gap-x-1">
-                                <IconCheck className="text-green-600" size={16} />
-                                <p className="text-xs text-green-600">فعال</p>
-                            </button>
-                            :
-                            <button type="button" className="bg-red-200 flex flex-row items-center justify-center h-2/3 w-1/2 rounded-4xl gap-x-1">
-                                <IconCheck className="text-red-600" size={16} />
-                                <p className="text-xs text-red-600">غیر فعال</p>
-                            </button>
-                        }
-                    </div>
-                </div>
-                <hr className="text-tm opacity-20" />
-                <div className="h-12 w-full flex flex-row justify-center items-center p-2">
-                    <div className="h-full w-1/3 flex flex-row gap-x-1">
-                        <div className="h-full w-4/12 flex items-center justify-center">
-                            <img src={categories[categories.length - 3].icon || "/images/statics/category.svg"} className="h-full aspect-square rounded-lg" alt="category-image" />
-                        </div>
-                        <div className="h-full w-8/12 flex items-center justify-start">
-                            <h5 className="text-sm font-semibold text-t">{categories[categories.length - 3].name}</h5>
-                        </div>
-                    </div>
-                    <div className="h-full w-1/3 flex items-center justify-center">
-                        <p className="text-td text-xs">{categories[categories.length - 3].description}</p>
-                    </div>
-                    <div className="h-full w-1/3 flex items-center justify-center">
-                        {
-                            categories[categories.length - 3].isActive
-                            ?
-                            <button type="button" className="bg-green-200 flex flex-row items-center justify-center h-2/3 w-1/2 rounded-4xl gap-x-1">
-                                <IconCheck className="text-green-600" size={16} />
-                                <p className="text-xs text-green-600">فعال</p>
-                            </button>
-                            :
-                            <button type="button" className="bg-red-200 flex flex-row items-center justify-center h-2/3 w-1/2 rounded-4xl gap-x-1">
-                                <IconCheck className="text-red-600" size={16} />
-                                <p className="text-xs text-red-600">غیر فعال</p>
-                            </button>
-                        }
-                    </div>
-                </div>
+                ))}
             </div>
 
             
