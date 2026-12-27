@@ -32,12 +32,17 @@ const createAuthModule = ({ pool, enabled, sessionSecret, isProduction }) => {
   const repository = new UserRepository(pool)
   const router = Router()
 
-  const setSession = (res, token) => {
-    res.setHeader("Set-Cookie", `${COOKIE_NAME}=${token}; Path=/; HttpOnly; SameSite=Lax; Max-Age=${MAX_AGE}${isProduction ? "; Secure" : ""}`)
+  const useSecureCookie = (req) => {
+    const forwardedProtocol = req.get("x-forwarded-proto")?.split(",")[0].trim()
+    return isProduction && (req.secure || forwardedProtocol === "https")
   }
 
-  const clearSession = (res) => {
-    res.setHeader("Set-Cookie", `${COOKIE_NAME}=; Path=/; HttpOnly; SameSite=Lax; Max-Age=0${isProduction ? "; Secure" : ""}`)
+  const setSession = (req, res, token) => {
+    res.setHeader("Set-Cookie", `${COOKIE_NAME}=${token}; Path=/; HttpOnly; SameSite=Lax; Max-Age=${MAX_AGE}${useSecureCookie(req) ? "; Secure" : ""}`)
+  }
+
+  const clearSession = (req, res) => {
+    res.setHeader("Set-Cookie", `${COOKIE_NAME}=; Path=/; HttpOnly; SameSite=Lax; Max-Age=0${useSecureCookie(req) ? "; Secure" : ""}`)
   }
 
   const requireAdmin = (req, res, next) => {
@@ -61,12 +66,12 @@ const createAuthModule = ({ pool, enabled, sessionSecret, isProduction }) => {
       if (!user || !user.is_active || !verifyPassword(password, user.password_hash)) {
         return res.status(401).json({ success: false, error: "Invalid credentials", code: "INVALID_CREDENTIALS" })
       }
-      setSession(res, createToken(user, sessionSecret))
+      setSession(req, res, createToken(user, sessionSecret))
       res.json({ authenticated: true, user: { username: user.username, role: user.role } })
     } catch (error) { next(error) }
   })
 
-  router.post("/logout", (req, res) => { clearSession(res); res.status(204).send() })
+  router.post("/logout", (req, res) => { clearSession(req, res); res.status(204).send() })
   router.get("/me", (req, res) => {
     if (!enabled) return res.json({ authenticated: true })
     try {
