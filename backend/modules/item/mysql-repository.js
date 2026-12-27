@@ -1,14 +1,14 @@
 import ItemErrors from "./error.js"
-import { mysqlPool, newId, normalizeItem } from "../../db/mysql.js"
+import { mysqlPool, normalizeItem } from "../../db/mysql.js"
 
 const { ItemError, InvalidItemIdError, ItemNotFoundError, ItemAlreadyExistsError, ItemDatabaseError } = ItemErrors
-const ID_RE = /^[0-9a-fA-F]{24}$/
+const ID_RE = /^[1-9]\d*$/
 
 class MySQLItemRepository {
   constructor(pool = mysqlPool) { this.pool = pool }
   #assertValidId(id, field = "id") { if (!ID_RE.test(String(id))) throw new InvalidItemIdError(id, field) }
   #handle(error, context = {}) { if (error instanceof ItemError) return error; if (error?.code === "ER_DUP_ENTRY") return new ItemAlreadyExistsError(context.name, context.category); return new ItemDatabaseError("Database operation failed", error) }
-  async create(data) { try { const id = newId(); await this.pool.execute("INSERT INTO items (id,name,description,price,image,is_available,category_id) VALUES (?,?,?,?,?,?,?)", [id,data.name,data.description ?? "",data.price,data.image ?? null,data.isAvailable ?? true,data.category]); return this.findById(id) } catch (e) { throw this.#handle(e, data) } }
+  async create(data) { try { const [result] = await this.pool.execute("INSERT INTO items (name,description,price,image,is_available,category_id) VALUES (?,?,?,?,?,?)", [data.name,data.description ?? "",data.price,data.image ?? null,data.isAvailable ?? true,data.category]); return this.findById(String(result.insertId)) } catch (e) { throw this.#handle(e, data) } }
   async findAvailableByCategory(categoryId) { this.#assertValidId(categoryId,"category"); try { const [r] = await this.pool.execute("SELECT * FROM items WHERE category_id=? AND is_available=1 ORDER BY name",[categoryId]); return r.map(normalizeItem) } catch(e){throw this.#handle(e)} }
   async findAll({ category, isAvailable } = {}) { try { const where=[]; const params=[]; if(category!==undefined){this.#assertValidId(category,"category");where.push("category_id=?");params.push(category)} if(typeof isAvailable === "boolean"){where.push("is_available=?");params.push(isAvailable)} const [r]=await this.pool.execute(`SELECT * FROM items${where.length?` WHERE ${where.join(" AND ")}`:""} ORDER BY category_id,name`,params); return r.map(normalizeItem) } catch(e){throw this.#handle(e)} }
   async findById(id) { this.#assertValidId(id); try { const [r]=await this.pool.execute("SELECT * FROM items WHERE id=?",[id]); if(!r[0])throw new ItemNotFoundError(id); return normalizeItem(r[0]) } catch(e){throw this.#handle(e)} }

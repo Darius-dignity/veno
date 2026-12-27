@@ -1,7 +1,7 @@
 import { z } from "zod"
 
 const objectId = (message) =>
-  z.string().regex(/^[0-9a-fA-F]{24}$/, message)
+  z.string().regex(/^(?:[0-9a-fA-F]{24}|[1-9]\d*)$/, message)
 
 const itemIdParams = z.object({
   id: objectId("Invalid item id"),

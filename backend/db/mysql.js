@@ -1,5 +1,4 @@
 import mysql from "mysql2/promise"
-import crypto from "node:crypto"
 import colors from "colors"
 
 const isMysqlUri = (uri = "") => /^mysql(?:2)?:\/\//i.test(uri)
@@ -23,12 +22,10 @@ export const mysqlPool = isMysqlUri(process.env.DB_URI)
   ? createPool(process.env.DB_URI)
   : null
 
-export const newId = () => crypto.randomBytes(12).toString("hex")
-
 export const toBool = (value) => Boolean(Number(value))
 
 export const normalizeCategory = (row) => ({
-  _id: row.id,
+  _id: String(row.id),
   name: row.name,
   description: row.description,
   isActive: toBool(row.is_active),
@@ -38,13 +35,13 @@ export const normalizeCategory = (row) => ({
 })
 
 export const normalizeItem = (row) => ({
-  _id: row.id,
+  _id: String(row.id),
   name: row.name,
   description: row.description,
   price: Number(row.price),
   image: row.image,
   isAvailable: toBool(row.is_available),
-  category: row.category_id,
+  category: String(row.category_id),
   createdAt: row.created_at,
   updatedAt: row.updated_at,
 })
@@ -56,7 +53,7 @@ export async function connectToMySQL() {
   try {
     await connection.query(`
       CREATE TABLE IF NOT EXISTS categories (
-        id CHAR(24) PRIMARY KEY,
+        id BIGINT UNSIGNED NOT NULL AUTO_INCREMENT PRIMARY KEY,
         name VARCHAR(50) NOT NULL UNIQUE,
         description VARCHAR(300) NOT NULL DEFAULT '',
         is_active BOOLEAN NOT NULL DEFAULT TRUE,
@@ -67,13 +64,13 @@ export async function connectToMySQL() {
     `)
     await connection.query(`
       CREATE TABLE IF NOT EXISTS items (
-        id CHAR(24) PRIMARY KEY,
+        id BIGINT UNSIGNED NOT NULL AUTO_INCREMENT PRIMARY KEY,
         name VARCHAR(80) NOT NULL,
         description VARCHAR(500) NOT NULL DEFAULT '',
         price DECIMAL(12,2) NOT NULL,
         image VARCHAR(255) NULL,
         is_available BOOLEAN NOT NULL DEFAULT TRUE,
-        category_id CHAR(24) NOT NULL,
+        category_id BIGINT UNSIGNED NOT NULL,
         created_at TIMESTAMP(3) NOT NULL DEFAULT CURRENT_TIMESTAMP(3),
         updated_at TIMESTAMP(3) NOT NULL DEFAULT CURRENT_TIMESTAMP(3) ON UPDATE CURRENT_TIMESTAMP(3),
         CONSTRAINT items_category_fk FOREIGN KEY (category_id) REFERENCES categories(id) ON DELETE CASCADE,

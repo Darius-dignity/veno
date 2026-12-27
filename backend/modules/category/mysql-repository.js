@@ -1,8 +1,8 @@
 import CategoryErrors from "./error.js"
-import { mysqlPool, newId, normalizeCategory } from "../../db/mysql.js"
+import { mysqlPool, normalizeCategory } from "../../db/mysql.js"
 
 const { CategoryError, InvalidCategoryIdError, CategoryNotFoundError, CategoryAlreadyExistsError, CategoryDatabaseError } = CategoryErrors
-const ID_RE = /^[0-9a-fA-F]{24}$/
+const ID_RE = /^[1-9]\d*$/
 
 class MySQLCategoryRepository {
   constructor(pool = mysqlPool) { this.pool = pool }
@@ -14,10 +14,8 @@ class MySQLCategoryRepository {
   }
   async create(data) {
     try {
-      const id = newId()
-      await this.pool.execute("INSERT INTO categories (id,name,description,is_active,icon) VALUES (?,?,?,?,?)", [id, data.name, data.description ?? "", data.isActive ?? true, data.icon ?? null])
-      const [rows] = await this.pool.execute("SELECT * FROM categories WHERE id=?", [id])
-      return normalizeCategory(rows[0])
+      const [result] = await this.pool.execute("INSERT INTO categories (name,description,is_active,icon) VALUES (?,?,?,?)", [data.name, data.description ?? "", data.isActive ?? true, data.icon ?? null])
+      return this.findById(String(result.insertId))
     } catch (e) { throw this.#handle(e, data) }
   }
   async findAllForMenu() { try { const [r] = await this.pool.execute("SELECT id,name,icon FROM categories WHERE is_active=1 ORDER BY name"); return r.map(normalizeCategory) } catch (e) { throw this.#handle(e) } }
