@@ -28,6 +28,20 @@ const verifyToken = (token, secret) => {
   return data.exp > Math.floor(Date.now() / 1000) ? data : null
 }
 
+const sendSessionState = (res, payload) => {
+  res.status(200)
+  res.set({
+    "Cache-Control": "no-store, no-cache, must-revalidate, proxy-revalidate",
+    Pragma: "no-cache",
+    Expires: "0",
+    Vary: "Cookie",
+    "Content-Type": "application/json; charset=utf-8",
+  })
+  // Use end() instead of json() so Express cannot generate an ETag and turn
+  // this cookie-dependent response into a misleading 304.
+  res.end(JSON.stringify(payload))
+}
+
 const createAuthModule = ({ pool, enabled, sessionSecret, isProduction }) => {
   const repository = new UserRepository(pool)
   const router = Router()
@@ -73,11 +87,13 @@ const createAuthModule = ({ pool, enabled, sessionSecret, isProduction }) => {
 
   router.post("/logout", (req, res) => { clearSession(req, res); res.status(204).send() })
   router.get("/me", (req, res) => {
-    if (!enabled) return res.json({ authenticated: true })
+    if (!enabled) return sendSessionState(res, { authenticated: true })
     try {
       const session = verifyToken(readCookie(req), sessionSecret)
-      return res.json(session ? { authenticated: true, user: { username: session.username, role: session.role } } : { authenticated: false })
-    } catch { return res.json({ authenticated: false }) }
+      return sendSessionState(res, session
+        ? { authenticated: true, user: { username: session.username, role: session.role } }
+        : { authenticated: false })
+    } catch { return sendSessionState(res, { authenticated: false }) }
   })
 
   return { router, requireAdmin }
