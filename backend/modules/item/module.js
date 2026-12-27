@@ -19,6 +19,7 @@ const IMAGE_FOLDER = "item"
 const createItemModule = ({
   categoryService,
   itemRepository = new ItemRepository(Item),
+  requireAdmin = (req, res, next) => next(),
 }) => {
   // The image is optional. When one is sent it must be SVG or WebP, max 200 KB.
   const imageUploader = multerConfig.createUploader({
@@ -47,6 +48,7 @@ const createItemModule = ({
     removeUploadedFileOnError: upload.removeUploadedFileOnError,
     publicLimiter: rateLimiter.publicLimiter,
     adminLimiter: rateLimiter.adminLimiter,
+    requireAdmin,
   })
 
   return {

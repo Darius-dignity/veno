@@ -1,17 +1,18 @@
 import { useState } from "react"
-import { Link, useLocation } from "react-router-dom"
+import { Link, useLocation, useNavigate } from "react-router-dom"
 import { IconSun, IconMoon, IconEye } from "@tabler/icons-react"
 import useThemeStore from "../../stores/theme.js"
 import useSWR from "swr"
+import axios from "axios"
 
 const HeaderComponent = () => {
 
-    const { data } = useSWR("/api/categories")
-
     const { theme, toggleTheme } = useThemeStore()
     const { pathname } = useLocation()
+    const navigate = useNavigate()
+    const { data: auth, mutate: refreshAuth } = useSWR("/api/auth/me")
     const [isDark, setIsDark] = useState(theme == "dark" ? true : false)
-    const [admin, setAdmin] = useState(pathname != "/" ? true : false)
+    const admin = auth?.authenticated && pathname != "/"
 
     document.documentElement.setAttribute("data-theme", theme)
 
@@ -19,6 +20,12 @@ const HeaderComponent = () => {
         setIsDark(prev => !prev)
         toggleTheme()
         document.documentElement.setAttribute("data-theme", theme)
+    }
+
+    async function handleLogout() {
+        await axios.post("/api/auth/logout")
+        await refreshAuth()
+        navigate("/login", { replace: true })
     }
 
     return (
@@ -36,7 +43,7 @@ const HeaderComponent = () => {
                 <div className="h-full w-3/12 p-2">
                     {
                         admin && 
-                            <button type="button" className="bg-pr h-full aspect-square rounded-full flex items-center justify-center">
+                            <button type="button" onClick={handleLogout} className="bg-pr h-full aspect-square rounded-full flex items-center justify-center">
                                 <p className="text-white text-lg">A</p>
                             </button>
                     }

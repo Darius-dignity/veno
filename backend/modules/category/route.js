@@ -9,6 +9,7 @@ class CategoryRoute {
     removeUploadedFileOnError,
     publicLimiter,
     adminLimiter,
+    requireAdmin,
   }) {
     this.controller = categoryController
     this.schemas = categoryValidation
@@ -17,6 +18,7 @@ class CategoryRoute {
     this.removeUploadedFileOnError = removeUploadedFileOnError
     this.publicLimiter = publicLimiter
     this.adminLimiter = adminLimiter
+    this.requireAdmin = requireAdmin
     this.router = Router()
 
     this.#registerRoutes()
@@ -30,6 +32,7 @@ class CategoryRoute {
       uploadIcon,
       publicLimiter,
       adminLimiter,
+      requireAdmin,
       router,
     } = this
 
@@ -42,6 +45,7 @@ class CategoryRoute {
     router.get(
       "/",
       adminLimiter,
+      requireAdmin,
       validate({ query: schemas.listCategoriesQuery }),
       controller.getAll
     )
@@ -49,6 +53,7 @@ class CategoryRoute {
     router.get(
       "/:id",
       adminLimiter,
+      requireAdmin,
       validate({ params: schemas.categoryIdParams }),
       controller.getById
     )
@@ -57,6 +62,7 @@ class CategoryRoute {
     router.post(
       "/",
       adminLimiter,
+      requireAdmin,
       uploadIcon,
       validate({ body: schemas.createCategoryBody }),
       controller.create
@@ -66,6 +72,7 @@ class CategoryRoute {
     router.patch(
       "/:id",
       adminLimiter,
+      requireAdmin,
       validate({ params: schemas.categoryIdParams }),
       uploadIcon,
       validate({ body: schemas.updateCategoryBody }),
@@ -75,6 +82,7 @@ class CategoryRoute {
     router.delete(
       "/:id",
       adminLimiter,
+      requireAdmin,
       validate({ params: schemas.categoryIdParams }),
       controller.delete
     )

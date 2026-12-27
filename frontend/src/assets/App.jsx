@@ -11,6 +11,14 @@ import Items from "./pages/items/wrapper.jsx"
 import Item from "./pages/item/wrapper.jsx"
 import NotFound from "./pages/notFound/page.jsx"
 import Menu from "./pages/menu/wrapper.jsx"
+import Login from "./pages/login/page.jsx"
+import useSWR from "swr"
+
+const AdminRoute = ({ children }) => {
+  const { data } = useSWR("/api/auth/me")
+  if (!data?.authenticated) return <Navigate to="/login" replace />
+  return children
+}
 
 const App = () => {
   return (
@@ -22,11 +30,12 @@ const App = () => {
           <main className="mt-14 p-2 bg-frc">
             <Routes>
               <Route path="/" index element={<Menu />} />
-              <Route path="/dashboard" element={<Dashboard />} />
-              <Route path="/dashboard/categories" element={<Categories />} />
-              <Route path="/dashboard/categories/:categoryId" element={<Category />} />
-              <Route path="/dashboard/items/edit/:itemId" element={<Item />} />
-              <Route path="/dashboard/items/:categoryId" element={<Items />} />
+              <Route path="/login" element={<Login />} />
+              <Route path="/dashboard" element={<AdminRoute><Dashboard /></AdminRoute>} />
+              <Route path="/dashboard/categories" element={<AdminRoute><Categories /></AdminRoute>} />
+              <Route path="/dashboard/categories/:categoryId" element={<AdminRoute><Category /></AdminRoute>} />
+              <Route path="/dashboard/items/edit/:itemId" element={<AdminRoute><Item /></AdminRoute>} />
+              <Route path="/dashboard/items/:categoryId" element={<AdminRoute><Items /></AdminRoute>} />
               <Route path="/notFound" element={<NotFound />} />
               <Route path="/*" element={<Navigate to="/notFound" />} />
             </Routes>

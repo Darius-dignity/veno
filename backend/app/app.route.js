@@ -10,6 +10,7 @@ import env from "../config/env.js"
 import { isMysqlUri } from "../db/mysql.js"
 import MySQLCategoryRepository from "../modules/category/mysql-repository.js"
 import MySQLItemRepository from "../modules/item/mysql-repository.js"
+import createAuthModule from "../modules/auth/module.js"
 
 const isProduction = process.env.NODE_ENV === "production"
 
@@ -17,16 +18,30 @@ const isProduction = process.env.NODE_ENV === "production"
 // category is deleted) and the item module needs the category service.
 // Creating it here avoids a circular dependency.
 const useMySQL = env.db_type.toLowerCase() === "mysql" || (env.db_type.toLowerCase() === "auto" && isMysqlUri(env.db_uri))
+const adminAuthEnabled = env.admin_auth_enabled.toLowerCase() === "true" && useMySQL
+if (adminAuthEnabled && (!env.session_secret || !env.admin_username || !env.admin_password)) {
+  throw new Error("SESSION_SECRET, ADMIN_USERNAME and ADMIN_PASSWORD are required when ADMIN_AUTH_ENABLED=true")
+}
+const authModule = createAuthModule({
+  pool: useMySQL ? undefined : null,
+  enabled: adminAuthEnabled,
+  sessionSecret: env.session_secret,
+  isProduction,
+})
 const itemRepository = useMySQL ? new MySQLItemRepository() : new ItemRepository(Item)
 
 const categoryModule = createCategoryModule({
   itemRepository,
+  requireAdmin: authModule.requireAdmin,
   ...(useMySQL ? { categoryRepository: new MySQLCategoryRepository() } : {}),
 })
 const itemModule = createItemModule({
   categoryService: categoryModule.categoryService,
   itemRepository,
+  requireAdmin: authModule.requireAdmin,
 })
+
+app.use("/api/auth", authModule.router)
 
 // 1) API
 app.use("/api/categories", categoryModule.categoryRouter)

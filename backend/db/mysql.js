@@ -1,4 +1,5 @@
 import mysql from "mysql2/promise"
+import { hashPassword } from "../utils/password.js"
 import colors from "colors"
 
 const isMysqlUri = (uri = "") => /^mysql(?:2)?:\/\//i.test(uri)
@@ -78,6 +79,30 @@ export async function connectToMySQL() {
         INDEX items_category_name_idx (category_id, name)
       ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci
     `)
+    await connection.query(`
+      CREATE TABLE IF NOT EXISTS users (
+        id BIGINT UNSIGNED NOT NULL AUTO_INCREMENT PRIMARY KEY,
+        username VARCHAR(100) NOT NULL UNIQUE,
+        password_hash VARCHAR(255) NOT NULL,
+        role VARCHAR(30) NOT NULL DEFAULT 'admin',
+        is_active BOOLEAN NOT NULL DEFAULT TRUE,
+        created_at TIMESTAMP(3) NOT NULL DEFAULT CURRENT_TIMESTAMP(3),
+        updated_at TIMESTAMP(3) NOT NULL DEFAULT CURRENT_TIMESTAMP(3) ON UPDATE CURRENT_TIMESTAMP(3)
+      ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci
+    `)
+
+    if (process.env.ADMIN_USERNAME && process.env.ADMIN_PASSWORD) {
+      const [users] = await connection.execute(
+        "SELECT id FROM users WHERE username=? LIMIT 1",
+        [process.env.ADMIN_USERNAME]
+      )
+      if (!users[0]) {
+        await connection.execute(
+          "INSERT INTO users (username,password_hash,role,is_active) VALUES (?,?,?,1)",
+          [process.env.ADMIN_USERNAME, hashPassword(process.env.ADMIN_PASSWORD), "admin"]
+        )
+      }
+    }
   } finally {
     connection.release()
   }

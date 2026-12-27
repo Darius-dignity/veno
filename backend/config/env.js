@@ -15,4 +15,8 @@ export default {
     rate_limit_admin: process.env.RATE_LIMIT_ADMIN_MAX,
     uploads_dir: process.env.UPLOADS_DIR,
     dist_dir: process.env.DIST_DIR,
+    admin_auth_enabled: process.env.ADMIN_AUTH_ENABLED || "false",
+    admin_username: process.env.ADMIN_USERNAME,
+    admin_password: process.env.ADMIN_PASSWORD,
+    session_secret: process.env.SESSION_SECRET,
 }
