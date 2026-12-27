@@ -5,27 +5,38 @@ import { verifyPassword } from "../../utils/password.js"
 
 const COOKIE_NAME = "veno_admin"
 const MAX_AGE = 60 * 60 * 12
+const RENEWAL_THRESHOLD = 60 * 60
 
 const encode = (value) => Buffer.from(JSON.stringify(value)).toString("base64url")
 const decode = (value) => JSON.parse(Buffer.from(value, "base64url").toString("utf8"))
 
 const sign = (value, secret) => crypto.createHmac("sha256", secret).update(value).digest("base64url")
 
-const createToken = (user, secret) => {
-  const payload = encode({ sub: String(user.id), username: user.username, role: user.role, exp: Math.floor(Date.now() / 1000) + MAX_AGE })
+const createToken = (user, secret, now = Date.now) => {
+  const payload = encode({ sub: String(user.id), username: user.username, role: user.role, exp: Math.floor(now() / 1000) + MAX_AGE })
   return `${payload}.${sign(payload, secret)}`
 }
 
 const readCookie = (req) => {
-  const value = req.get("cookie")?.match(new RegExp(`${COOKIE_NAME}=([^;]+)`))?.[1]
-  return value ? decode(value) : null
+  const prefix = `${COOKIE_NAME}=`
+  const value = req.get("cookie")?.split(";").map((part) => part.trim()).find((part) => part.startsWith(prefix))
+  return value ? value.slice(prefix.length) : null
 }
 
-const verifyToken = (token, secret) => {
-  const [payload, signature] = String(token || "").split(".")
-  if (!payload || !signature || sign(payload, secret) !== signature) return null
-  const data = decode(payload)
-  return data.exp > Math.floor(Date.now() / 1000) ? data : null
+const verifyToken = (token, secret, now = Date.now) => {
+  try {
+    const [payload, signature] = String(token || "").split(".")
+    if (!payload || !signature) return null
+    const expected = sign(payload, secret)
+    const actualBuffer = Buffer.from(signature)
+    const expectedBuffer = Buffer.from(expected)
+    if (actualBuffer.length !== expectedBuffer.length || !crypto.timingSafeEqual(actualBuffer, expectedBuffer)) return null
+    const data = decode(payload)
+    if (!data || typeof data.exp !== "number" || !data.username || !data.role) return null
+    return data.exp > Math.floor(now() / 1000) ? data : null
+  } catch {
+    return null
+  }
 }
 
 const sendSessionState = (res, payload) => {
@@ -42,7 +53,7 @@ const sendSessionState = (res, payload) => {
   res.end(JSON.stringify(payload))
 }
 
-const createAuthModule = ({ pool, enabled, sessionSecret, isProduction }) => {
+const createAuthModule = ({ pool, enabled, sessionSecret, isProduction, now = Date.now }) => {
   const repository = new UserRepository(pool)
   const router = Router()
 
@@ -59,12 +70,18 @@ const createAuthModule = ({ pool, enabled, sessionSecret, isProduction }) => {
     res.setHeader("Set-Cookie", `${COOKIE_NAME}=; Path=/; HttpOnly; SameSite=Lax; Max-Age=0${useSecureCookie(req) ? "; Secure" : ""}`)
   }
 
+  const refreshSessionIfNeeded = (req, res, session) => {
+    const remaining = session.exp - Math.floor(now() / 1000)
+    if (remaining <= RENEWAL_THRESHOLD) setSession(req, res, createToken(session, sessionSecret, now))
+  }
+
   const requireAdmin = (req, res, next) => {
     if (!enabled) return next()
     try {
-      const session = verifyToken(readCookie(req), sessionSecret)
+      const session = verifyToken(readCookie(req), sessionSecret, now)
       if (!session) return res.status(401).json({ success: false, error: "Unauthorized", code: "AUTH_REQUIRED" })
       req.user = session
+      refreshSessionIfNeeded(req, res, session)
       next()
     } catch {
       return res.status(401).json({ success: false, error: "Unauthorized", code: "AUTH_REQUIRED" })
@@ -80,7 +97,7 @@ const createAuthModule = ({ pool, enabled, sessionSecret, isProduction }) => {
       if (!user || !user.is_active || !verifyPassword(password, user.password_hash)) {
         return res.status(401).json({ success: false, error: "Invalid credentials", code: "INVALID_CREDENTIALS" })
       }
-      setSession(req, res, createToken(user, sessionSecret))
+      setSession(req, res, createToken(user, sessionSecret, now))
       res.json({ authenticated: true, user: { username: user.username, role: user.role } })
     } catch (error) { next(error) }
   })
@@ -89,7 +106,8 @@ const createAuthModule = ({ pool, enabled, sessionSecret, isProduction }) => {
   router.get("/me", (req, res) => {
     if (!enabled) return sendSessionState(res, { authenticated: true })
     try {
-      const session = verifyToken(readCookie(req), sessionSecret)
+      const session = verifyToken(readCookie(req), sessionSecret, now)
+      if (session) refreshSessionIfNeeded(req, res, session)
       return sendSessionState(res, session
         ? { authenticated: true, user: { username: session.username, role: session.role } }
         : { authenticated: false })
@@ -99,4 +117,5 @@ const createAuthModule = ({ pool, enabled, sessionSecret, isProduction }) => {
   return { router, requireAdmin }
 }
 
+export { COOKIE_NAME, MAX_AGE, RENEWAL_THRESHOLD, createToken, verifyToken }
 export default createAuthModule

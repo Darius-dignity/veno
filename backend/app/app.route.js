@@ -11,6 +11,7 @@ import { isMysqlUri } from "../db/mysql.js"
 import MySQLCategoryRepository from "../modules/category/mysql-repository.js"
 import MySQLItemRepository from "../modules/item/mysql-repository.js"
 import createAuthModule from "../modules/auth/module.js"
+import { APP_NAME, APP_VERSION } from "../config/version.js"
 
 const isProduction = process.env.NODE_ENV === "production"
 
@@ -42,6 +43,11 @@ const itemModule = createItemModule({
 })
 
 app.use("/api/auth", authModule.router)
+
+app.get("/api/version", (req, res) => {
+  res.set("Cache-Control", "no-store")
+  res.json({ name: APP_NAME, version: APP_VERSION, backend: APP_VERSION })
+})
 
 // 1) API
 app.use("/api/categories", categoryModule.categoryRouter)
