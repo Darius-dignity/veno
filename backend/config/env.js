@@ -5,6 +5,7 @@ dotenv.config({ quiet: true })
 export default {
     port: process.env.PORT,
     db_uri: process.env.DB_URI,
+    db_type: process.env.DB_TYPE || "auto",
     node_env: process.env.NODE_ENV,
     skeleton: process.env.SKELETON,
     cors: process.env.CORS_ORIGINS,
