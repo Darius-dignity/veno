@@ -6,15 +6,23 @@ import createItemModule from "../modules/item/module.js"
 import Item from "../modules/item/model.js"
 import ItemRepository from "../modules/item/repository.js"
 import paths from "../config/paths.js"
+import env from "../config/env.js"
+import { isMysqlUri } from "../db/mysql.js"
+import MySQLCategoryRepository from "../modules/category/mysql-repository.js"
+import MySQLItemRepository from "../modules/item/mysql-repository.js"
 
 const isProduction = process.env.NODE_ENV === "production"
 
 // One shared instance: the category module needs it (delete item images when a
 // category is deleted) and the item module needs the category service.
 // Creating it here avoids a circular dependency.
-const itemRepository = new ItemRepository(Item)
+const useMySQL = env.db_type.toLowerCase() === "mysql" || (env.db_type.toLowerCase() === "auto" && isMysqlUri(env.db_uri))
+const itemRepository = useMySQL ? new MySQLItemRepository() : new ItemRepository(Item)
 
-const categoryModule = createCategoryModule({ itemRepository })
+const categoryModule = createCategoryModule({
+  itemRepository,
+  ...(useMySQL ? { categoryRepository: new MySQLCategoryRepository() } : {}),
+})
 const itemModule = createItemModule({
   categoryService: categoryModule.categoryService,
   itemRepository,
