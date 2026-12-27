@@ -13,9 +13,10 @@ import NotFound from "./pages/notFound/page.jsx"
 import Menu from "./pages/menu/wrapper.jsx"
 import Login from "./pages/login/page.jsx"
 import useSWR from "swr"
+import authFetcher from "./utils/auth.js"
 
 const AdminRoute = ({ children }) => {
-  const { data } = useSWR("/api/auth/me")
+  const { data } = useSWR("/api/auth/me", authFetcher)
   if (!data?.authenticated) return <Navigate to="/login" replace />
   return children
 }

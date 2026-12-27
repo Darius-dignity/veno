@@ -4,15 +4,16 @@ import { IconSun, IconMoon, IconEye } from "@tabler/icons-react"
 import useThemeStore from "../../stores/theme.js"
 import useSWR from "swr"
 import axios from "axios"
+import authFetcher from "../../utils/auth.js"
 
 const HeaderComponent = () => {
 
     const { theme, toggleTheme } = useThemeStore()
     const { pathname } = useLocation()
     const navigate = useNavigate()
-    const { data: auth, mutate: refreshAuth } = useSWR("/api/auth/me")
+    const { data: auth, mutate: refreshAuth } = useSWR("/api/auth/me", authFetcher)
     const [isDark, setIsDark] = useState(theme == "dark" ? true : false)
-    const admin = auth?.authenticated && pathname != "/"
+    const admin = pathname != "/"
 
     document.documentElement.setAttribute("data-theme", theme)
 
@@ -23,7 +24,11 @@ const HeaderComponent = () => {
     }
 
     async function handleLogout() {
-        await axios.post("/api/auth/logout")
+        try {
+            await axios.post("/api/auth/logout")
+        } catch (error) {
+            if (error.response?.status !== 404) throw error
+        }
         await refreshAuth()
         navigate("/login", { replace: true })
     }
