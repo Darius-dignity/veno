@@ -1,13 +1,15 @@
 {
   "name": "veno",
-  "version": "1.0.2",
+  "version": "1.0.3",
   "description": "Veno is a cafe menu app.",
-  "main": "backend/server.js",
+  "main": "loader.cjs",
   "type": "module",
   "scripts": {
-    "start": "cross-env NODE_ENV=production node backend/server.js",
+    "start": "node loader.cjs",
     "dev": "cross-env NODE_ENV=development nodemon backend/server.js",
-    "build": "npm install && npm install --prefix frontend && npm run build --prefix frontend",
+    "build": "npm run build:frontend",
+    "build:frontend": "node -e \"const fs=require('fs'),path=require('path'),cp=require('child_process');process.env.RAYON_NUM_THREADS='1';const cwd=process.cwd();const m=cwd.match(/^(.*)[\\\\/]nodevenv[\\\\/]repositories[\\\\/]([^\\\\/]+)[\\\\/][^\\\\/]+[\\\\/]lib(?:[\\\\/].*)?$/);const candidates=[m&&path.join(m[1],'repositories',m[2]),process.env.INIT_CWD,cwd].filter(Boolean);const root=candidates.find(p=>fs.existsSync(path.join(p,'frontend','package.json')));if(!root)throw new Error('Frontend package.json was not found. Checked: '+candidates.join(', '));const frontend=path.join(root,'frontend');const npm=process.env.npm_execpath?process.execPath:process.platform==='win32'?'npm.cmd':'npm';const prefix=process.env.npm_execpath?[process.env.npm_execpath]:[];const opts={cwd:root,stdio:'inherit',shell:!process.env.npm_execpath&&process.platform==='win32'};cp.execFileSync(npm,[...prefix,'install','--prefix',frontend,'--include=dev'],opts);cp.execFileSync(npm,[...prefix,'run','build','--prefix',frontend],opts);\"",
+    "setup:frontend": "npm run build:frontend",
     "test": "node --experimental-vm-modules node_modules/jest/bin/jest.js",
     "test:unit": "node --experimental-vm-modules node_modules/jest/bin/jest.js backend/tests/unit",
     "test:integration": "node --experimental-vm-modules node_modules/jest/bin/jest.js backend/tests/integration"
@@ -22,6 +24,9 @@
   ],
   "author": "Darius Dignity",
   "license": "MIT",
+  "engines": {
+    "node": ">=20"
+  },
   "bugs": {
     "url": "https://github.com/Darius-dignity/veno/issues"
   },
@@ -35,6 +40,7 @@
     "express-rate-limit": "^8.7.4",
     "helmet": "^8.3.0",
     "mongoose": "^9.12.1",
+    "mysql2": "^3.14.3",
     "multer": "^2.5.0",
     "zod": "^4.6.7"
   },

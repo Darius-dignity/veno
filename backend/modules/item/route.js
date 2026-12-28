@@ -9,6 +9,7 @@ class ItemRoute {
     removeUploadedFileOnError,
     publicLimiter,
     adminLimiter,
+    requireAdmin,
   }) {
     this.controller = itemController
     this.schemas = itemValidation
@@ -17,6 +18,7 @@ class ItemRoute {
     this.removeUploadedFileOnError = removeUploadedFileOnError
     this.publicLimiter = publicLimiter
     this.adminLimiter = adminLimiter
+    this.requireAdmin = requireAdmin
     this.router = Router()
 
     this.#registerRoutes()
@@ -30,6 +32,7 @@ class ItemRoute {
       uploadImage,
       publicLimiter,
       adminLimiter,
+      requireAdmin,
       router,
     } = this
 
@@ -47,6 +50,7 @@ class ItemRoute {
     router.get(
       "/",
       adminLimiter,
+      requireAdmin,
       validate({ query: schemas.listItemsQuery }),
       controller.getAll
     )
@@ -54,6 +58,7 @@ class ItemRoute {
     router.get(
       "/:id",
       adminLimiter,
+      requireAdmin,
       validate({ params: schemas.itemIdParams }),
       controller.getById
     )
@@ -63,6 +68,7 @@ class ItemRoute {
     router.post(
       "/",
       adminLimiter,
+      requireAdmin,
       uploadImage,
       validate({ body: schemas.createItemBody }),
       controller.create
@@ -72,6 +78,7 @@ class ItemRoute {
     router.patch(
       "/:id",
       adminLimiter,
+      requireAdmin,
       validate({ params: schemas.itemIdParams }),
       uploadImage,
       validate({ body: schemas.updateItemBody }),
@@ -81,6 +88,7 @@ class ItemRoute {
     router.delete(
       "/:id",
       adminLimiter,
+      requireAdmin,
       validate({ params: schemas.itemIdParams }),
       controller.delete
     )

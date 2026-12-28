@@ -17,7 +17,7 @@ const ICON_FOLDER = "category"
 const ITEM_IMAGE_FOLDER = "item"
 
 // itemRepository comes from outside (see app.route.js)
-const createCategoryModule = ({ itemRepository }) => {
+const createCategoryModule = ({ itemRepository, categoryRepository = new CategoryRepository(Category), requireAdmin = (req, res, next) => next() }) => {
   const iconUploader = multerConfig.createUploader({
     folder: ICON_FOLDER,
     allowedTypes: { "image/svg+xml": ".svg", "image/webp": ".webp" },
@@ -31,8 +31,6 @@ const createCategoryModule = ({ itemRepository }) => {
   const itemImageStorage = new FileStorage({
     directory: multerConfig.getUploadDir(ITEM_IMAGE_FOLDER),
   })
-
-  const categoryRepository = new CategoryRepository(Category)
 
   const categoryService = new CategoryService({
     categoryRepository,
@@ -51,6 +49,7 @@ const createCategoryModule = ({ itemRepository }) => {
     removeUploadedFileOnError: upload.removeUploadedFileOnError,
     publicLimiter: rateLimiter.publicLimiter,
     adminLimiter: rateLimiter.adminLimiter,
+    requireAdmin,
   })
 
   return {

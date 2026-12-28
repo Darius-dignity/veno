@@ -70,6 +70,14 @@ describe("build files", () => {
 })
 
 describe("API: only for the app's own axios calls", () => {
+  it("returns the running backend version", async () => {
+    const res = await app.request("GET", "/api/version", { headers: axiosCall() })
+    expect(res.status).toBe(200)
+    expect(res.body).toMatchObject({ name: "veno", backend: expect.any(String) })
+    expect(res.body.version).toBe(res.body.backend)
+    expect(res.headers.get("cache-control")).toBe("no-store")
+  })
+
   it("opening an API in the address bar is 403 API_ACCESS_DENIED", async () => {
     const res = await app.request("GET", "/api/categories/menu", { headers: page })
     expect(res.status).toBe(403)

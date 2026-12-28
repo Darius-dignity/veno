@@ -1,6 +1,6 @@
 import { z } from "zod"
 
-const objectId = z.string().regex(/^[0-9a-fA-F]{24}$/, "Invalid category id")
+const objectId = z.string().regex(/^(?:[0-9a-fA-F]{24}|[1-9]\d*)$/, "Invalid category id")
 
 const categoryIdParams = z.object({
   id: objectId,
